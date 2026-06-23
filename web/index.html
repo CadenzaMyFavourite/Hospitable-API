@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hospitable Analytics</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Hospitable Analytics</h1>
+        <p id="statusText">Loading latest CSV data...</p>
+      </div>
+      <div class="actions">
+        <button id="refreshButton" type="button">Refresh now</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="summary-grid" aria-label="Dashboard summary">
+        <div class="metric">
+          <span>Reservations</span>
+          <strong id="reservationCount">0</strong>
+        </div>
+        <div class="metric">
+          <span>Responses over 15 min</span>
+          <strong id="slowCount">0</strong>
+        </div>
+        <div class="metric">
+          <span>AI-labeled problems</span>
+          <strong id="problemCount">0</strong>
+        </div>
+        <div class="metric">
+          <span>Last file update</span>
+          <strong id="lastUpdated">-</strong>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Table controls">
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" data-table="reservationAnalytics" type="button">By reservation</button>
+          <button class="tab" data-table="slowResponses" type="button">Over 15 min</button>
+          <button class="tab" data-table="problemLabels" type="button">Guest problems</button>
+        </div>
+        <input id="searchInput" type="search" placeholder="Search table" />
+      </section>
+
+      <section class="table-shell">
+        <div class="table-title">
+          <h2 id="tableTitle">By reservation</h2>
+          <div class="table-actions">
+            <a
+              id="slowExcelDownload"
+              class="download-button"
+              href="/api/download/slow-responses.xlsx"
+              download
+              hidden
+            >
+              Download Excel
+            </a>
+            <span id="rowCount">0 rows</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
